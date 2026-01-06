@@ -945,6 +945,8 @@ profitwell("start", { user_email: "{{user.email}}" });
       "https://help.crococlick.com/fr/help/articles/5480701-comprendre-longlet-domaines-dans-crococlick",
     "155000005273":
       "https://help.crococlick.com/fr/help/articles/10075044-installer-et-connecter-un-domaine-ou-sous-domaine-web-sur",
+    "155000002485":
+      "https://help.crococlick.com/fr/help/articles/9825958",
     // Ajoute ici de nouvelles correspondances si nécessaire
   };
 
