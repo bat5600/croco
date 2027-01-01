@@ -687,13 +687,15 @@ profitwell("start", { user_email: "{{user.email}}" });
     stopSparkles();
     clearInterval(flyerTimer);
     removeMarquee();
+    document.querySelector(".cl-badge")?.remove();
     const o = document.getElementById(ID);
     if (o) o.innerHTML = "";
   }
 
   window.addEventListener("keydown", (e) => {
+    if (e.repeat) return;
     const key = (e.key && e.key.toLowerCase && e.key.toLowerCase()) || "";
-    if (e.altKey && key === "u") {
+    if (e.altKey && !e.shiftKey && key === "u") {
       e.preventDefault();
       enabled ? disableMode() : enableMode();
     }
@@ -841,8 +843,9 @@ profitwell("start", { user_email: "{{user.email}}" });
   }
 
   window.addEventListener("keydown", (e) => {
+    if (e.repeat) return;
     const key = (e.key && e.key.toLowerCase && e.key.toLowerCase()) || "";
-    if (e.altKey && key === "m") {
+    if (e.altKey && !e.shiftKey && key === "m") {
       e.preventDefault();
       enabled ? disableMode() : enableMode();
     }
@@ -953,9 +956,10 @@ profitwell("start", { user_email: "{{user.email}}" });
   const FALLBACK_CROCO = "https://help.crococlick.com/fr/help";
 
   function patchHelpLinks(root) {
-    const anchors = (root || document).querySelectorAll(
-      'a[href*="help.leadconnectorhq.com"]'
-    );
+    const selector = 'a[href*="help.leadconnectorhq.com"]';
+    const anchors = [...(root || document).querySelectorAll(selector)];
+    // querySelectorAll only examines descendants, including on SPA updates.
+    if (root?.matches(selector)) anchors.push(root);
 
     anchors.forEach((a) => {
       if (a.dataset.crocoPatched === "1") return;
